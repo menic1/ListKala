@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قیمت‌یاب قطعات</title>
+<meta name="claude:search" content="ابزار جستجوی قیمت لوازم یدکی لودر و بیل مکانیکی. کاربر کالا را با نام، کد کالا یا شماره فنی جستجو می‌کند و قیمت دلاری و قیمت پیشنهادی با ضریب ۷۰۰، ۸۰۰ یا ضریب دلخواه را می‌بیند و اقلام را به پیش‌فاکتور با جمع کل اضافه می‌کند. طراحی روشن و مدرن با رنگ آبی، کارت‌های سفید گرد و نوار جمع شناور.">
+<meta name="theme-color" content="#1748e0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  @font-face { font-family: "Estedad"; src: url("estedad-arabic.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: "Estedad"; src: url("estedad-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+  :root, :root[data-theme=dark], :root[data-theme=light] {
+    color-scheme: light;
+    --bg: #f4f7ff; --card: #ffffff; --ink: #0d1b3e; --ink-2: #3b4a6b; --muted: #7c89a6;
+    --line: #e4eafa; --soft: #f1f5ff; --blue: #1f5bff; --blue-2: #1748e0; --blue-3: #0b2fa8;
+    --sky: #e8f0ff; --cyan: #19c3ff; --ok: #12a150; --bad: #e5484d;
+    --sh: 0 1px 2px rgba(16,40,120,.05), 0 12px 32px rgba(16,40,120,.07);
+  }
+  * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.65 "Estedad", Tahoma, sans-serif;
+    min-height: 100vh; padding-bottom: 120px; overflow-x: clip; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid rgba(31,91,255,.35); outline-offset: 2px; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; color: #fff; isolation: isolate;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) max(5vw, 16px) 92px;
+    background:
+      radial-gradient(55% 70% at 0% 0%, rgba(34,211,238,.55), transparent 62%),
+      radial-gradient(45% 60% at 100% 90%, rgba(99,102,241,.45), transparent 60%),
+      linear-gradient(155deg, #2563ff 0%, #1442d6 48%, #0a2378 100%);
+    border-radius: 0 0 40px 40px; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .22; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.9) 1px, transparent 1.2px); background-size: 22px 22px;
+    mask-image: radial-gradient(80% 70% at 30% 10%, #000, transparent 75%); -webkit-mask-image: radial-gradient(80% 70% at 30% 10%, #000, transparent 75%); }
+  .orb { position: absolute; border-radius: 50%; z-index: -1; pointer-events: none; }
+  .orb.o1 { width: 240px; height: 240px; left: -80px; bottom: -100px; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.26), rgba(255,255,255,0) 70%); }
+  .orb.o2 { width: 140px; height: 140px; right: 8%; top: 34%; background: radial-gradient(circle at 35% 35%, rgba(125,211,252,.45), rgba(125,211,252,0) 70%); }
+  .deco { position: absolute; left: -60px; top: 70px; width: 270px; height: 270px; z-index: -1; opacity: .12; color: #fff; pointer-events: none;
+    animation: spin 70s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-in { position: relative; max-width: 760px; margin: 0 auto; }
+
+  .nav { display: flex; align-items: center; gap: 12px; padding: 8px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 22px;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(5,20,90,.18); }
+  .mark { width: 44px; height: 44px; border-radius: 15px; flex: none; display: grid; place-items: center; color: #1442d6;
+    background: linear-gradient(145deg, #ffffff, #d7e3ff); box-shadow: 0 6px 16px rgba(5,20,90,.35), inset 0 -2px 0 rgba(20,66,214,.15); }
+  .brand { line-height: 1.3; }
+  .brand b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.2px; }
+  .brand small { display: block; font-size: 11.5px; color: rgba(255,255,255,.72); }
+  .date { margin-inline-start: auto; font-size: 12px; color: #fff; background: rgba(255,255,255,.12); border-radius: 14px; padding: 7px 11px;
+    white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+  @media (max-width: 420px) { .date .wd { display: none; } }
+
+  .badge-live { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; font-size: 12.5px; font-weight: 600;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); padding: 5px 14px; border-radius: 999px; }
+  .badge-live i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: ping 2s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.7); } 70%, 100% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } }
+  .hero h1 { margin: 14px 0 8px; font-size: clamp(30px, 8vw, 46px); line-height: 1.18; font-weight: 900; letter-spacing: -.8px; }
+  .hero h1 span { background: linear-gradient(90deg, #a5f3fc, #ffffff 65%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 0; color: rgba(255,255,255,.8); font-size: 15px; max-width: 460px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+  .stat { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 10px 12px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .stat b { display: block; font-size: 19px; font-weight: 900; letter-spacing: -.3px; line-height: 1.35; white-space: nowrap; }
+  .stat small { display: block; font-size: 11.5px; color: rgba(255,255,255,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (prefers-reduced-motion: reduce) { .deco, .badge-live i { animation: none; } }
+
+  /* ---------- Search ---------- */
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 max(4vw, 16px); }
+  .search { margin-top: -56px; position: relative; z-index: 2; background: var(--card); border-radius: 26px; padding: 10px;
+    box-shadow: 0 24px 60px rgba(16,48,160,.18), 0 2px 6px rgba(16,48,160,.06); }
+  .search-box { display: flex; align-items: center; gap: 10px; background: var(--soft); border-radius: 18px; padding: 4px 14px;
+    border: 1.5px solid transparent; transition: border-color .15s, background .15s; }
+  .search-box:focus-within { border-color: var(--blue); background: #fff; }
+  .search-box input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 17px; padding: 12px 0; }
+  .search-box input::placeholder { color: var(--muted); }
+  .clear-q { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); background: #fff; flex: none; }
+  .search-box .field { position: relative; flex: 1; display: flex; }
+  .ph { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; color: var(--muted); font-size: 16px;
+    overflow: hidden; white-space: nowrap; }
+  .ph span { display: inline-block; transition: transform .35s ease, opacity .35s ease; }
+  .ph span.out { transform: translateY(-120%); opacity: 0; }
+  .ph span.in { transform: translateY(120%); opacity: 0; transition: none; }
+  .ph em { font-style: normal; color: var(--blue-2); font-weight: 600; margin-inline-start: 4px; unicode-bidi: isolate; }
+  .rate { display: flex; align-items: center; gap: 8px; padding: 10px 6px 2px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .rate input { width: 80px; font: inherit; font-size: 16px; font-weight: 800; text-align: center; color: var(--blue-2); background: var(--sky);
+    border: 1.5px solid transparent; border-radius: 10px; padding: 3px 6px; outline: 0; }
+  .rate input:focus { border-color: var(--blue); background: #fff; }
+  .rate b { color: var(--ink-2); font-weight: 700; }
+  .count { font-size: 13px; color: var(--muted); margin: 18px 6px 10px; min-height: 20px; }
+
+  /* ---------- Quick search ---------- */
+  .quick h2 { font-size: 15px; margin: 22px 4px 12px; color: var(--ink-2); font-weight: 700; }
+  .quick-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .quick-grid button { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 9px 14px; font-size: 14px;
+    font-weight: 600; color: var(--ink); box-shadow: var(--sh); display: flex; gap: 8px; align-items: center; transition: transform .1s, border-color .15s; }
+  .quick-grid button:hover { border-color: var(--blue); }
+  .quick-grid button { padding-inline-start: 8px; }
+  .qi { width: 32px; height: 32px; border-radius: 10px; background: var(--sky); color: var(--blue-2); display: grid; place-items: center; flex: none; }
+  .qi svg { width: 20px; height: 20px; }
+  .quick-grid button:active { transform: scale(.97); }
+  .quick-grid small { color: var(--blue); background: var(--sky); border-radius: 8px; padding: 0 7px; font-weight: 700; font-size: 12px; }
+
+  /* ---------- Cards ---------- */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 12px 12px; margin-bottom: 10px; box-shadow: var(--sh);
+    animation: rise .25s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .card-head { display: flex; align-items: center; gap: 10px; }
+  .card-title { flex: 1; }
+  .card-title h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.5; }
+  .ids { margin-top: 2px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  .ids b { font-weight: 600; color: var(--ink-2); direction: ltr; unicode-bidi: isolate; }
+  mark { background: #fff1a8; color: inherit; border-radius: 3px; }
+  .usd { flex: none; font-size: 15px; font-weight: 800; color: var(--blue-2); background: var(--sky); border-radius: 10px; padding: 3px 10px; direction: ltr; }
+  .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .pb { text-align: right; border-radius: 12px; padding: 6px 9px; background: var(--soft); border: 1.5px solid transparent;
+    display: flex; flex-direction: column; transition: transform .08s, border-color .15s, background .15s; position: relative; }
+  .pb:hover { border-color: #c9d8ff; }
+  .pb:active { transform: scale(.97); }
+  .pb .k { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 4px; white-space: nowrap; }
+  .pb .k i { font-style: normal; width: 18px; height: 18px; border-radius: 6px; background: var(--blue); color: #fff; display: grid; place-items: center; flex: none; }
+  .pb .v { font-size: 14px; font-weight: 800; white-space: nowrap; letter-spacing: -.2px; }
+  .pb .v.long { font-size: 12px; }
+  .pb.custom-pb { background: #fff; border: 1.5px dashed #cfdcff; }
+  .pb.done { border-color: var(--ok); border-style: solid; background: #effaf3; }
+  .pb.done .k i { background: var(--ok); }
+  .unit { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .bad-price { margin-top: 8px; font-size: 13px; color: var(--bad); background: #fff1f1; border-radius: 12px; padding: 8px 12px; }
+
+  .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+  .empty .ic { width: 64px; height: 64px; border-radius: 22px; background: var(--sky); display: grid; place-items: center; margin: 0 auto 14px; }
+  .empty h2 { color: var(--ink); font-size: 18px; margin: 0 0 6px; }
+  .empty p { margin: 0 auto; max-width: 320px; font-size: 14px; }
+
+  /* ---------- Bottom bar ---------- */
+  .bar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 736px; margin: 0 auto;
+    background: rgba(255,255,255,.82); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid rgba(255,255,255,.9); border-radius: 24px; padding: 10px; display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 18px 44px rgba(16,40,120,.18); transform: translateY(170%); transition: transform .35s cubic-bezier(.2,.9,.3,1.15); z-index: 10; }
+  .bar.show { transform: none; }
+  .bar .badge { width: 44px; height: 44px; border-radius: 15px; background: var(--sky); color: var(--blue-2); display: grid; place-items: center; font-weight: 900; font-size: 16px; flex: none; }
+  .bar .sum { flex: 1; }
+  .bar .sum small { display: block; font-size: 11px; color: var(--muted); line-height: 1.2; }
+  .bar .sum b { font-size: 19px; font-weight: 900; color: var(--ink); }
+  .btn-blue { background: linear-gradient(160deg, #3b74ff, var(--blue-2)); color: #fff; font-weight: 700; padding: 12px 18px; border-radius: 16px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 22px rgba(31,91,255,.32); white-space: nowrap; }
+  .btn-blue:active { transform: scale(.98); }
+  .bar.bump { animation: bump .35s; }
+  @keyframes bump { 40% { transform: scale(1.025); } }
+
+  /* ---------- Sheet ---------- */
+  .scrim { position: fixed; inset: 0; background: rgba(10,22,60,.38); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 20; }
+  .scrim.show { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 760px; margin: 0 auto; background: var(--bg); border-radius: 30px 30px 0 0;
+    max-height: 88vh; display: flex; flex-direction: column; transform: translateY(105%); transition: transform .32s cubic-bezier(.2,.9,.3,1); z-index: 21; }
+  .sheet.show { transform: none; }
+  .grab { width: 46px; height: 5px; border-radius: 3px; background: #d3dcf2; margin: 10px auto 4px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 18px 12px; }
+  .sheet-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .icon-btn { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: var(--card); color: var(--ink-2); border: 1px solid var(--line); }
+  .sheet-body { overflow-y: auto; padding: 0 16px 8px; flex: 1; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; margin-bottom: 10px; }
+  .item-top { display: flex; gap: 8px; align-items: flex-start; }
+  .item-top h4 { margin: 0; flex: 1; font-size: 15px; font-weight: 800; }
+  .del { color: var(--muted); width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: none; background: var(--soft); }
+  .del:active { color: var(--bad); }
+  .item-mid { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .item-mid .u { font-size: 13px; color: var(--blue-2); font-weight: 700; background: var(--sky); border-radius: 8px; padding: 2px 8px; }
+  .seg { display: inline-flex; background: var(--soft); border-radius: 12px; padding: 3px; }
+  .seg button { padding: 5px 9px; border-radius: 9px; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .seg button.on { background: #fff; color: var(--blue-2); box-shadow: 0 2px 6px rgba(16,40,120,.12); }
+  .step { display: inline-flex; align-items: center; background: var(--soft); border-radius: 12px; }
+  .step button { width: 34px; height: 34px; font-size: 18px; font-weight: 800; color: var(--blue-2); }
+  .step span { min-width: 24px; text-align: center; font-weight: 800; }
+  .item-mid .line { margin-inline-start: auto; font-size: 16px; font-weight: 800; white-space: nowrap; }
+  .sheet-foot { padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); }
+  .grand { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .grand span { color: var(--muted); }
+  .grand b { font-size: 24px; font-weight: 900; letter-spacing: -.5px; color: var(--blue-2); }
+  .actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+  .btn-ghost { border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 16px; color: var(--bad); font-weight: 700; background: #fff; }
+  .btn-ghost.armed { background: var(--bad); color: #fff; border-color: var(--bad); }
+  #shareText { width: 100%; height: 110px; margin-bottom: 10px; font: inherit; font-size: 13px; color: var(--ink); background: var(--soft);
+    border: 1px solid var(--line); border-radius: 14px; padding: 10px; resize: none; }
+
+  .toast { position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, calc(-100% - 60px));
+    background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 16px; font-size: 14px; font-weight: 600;
+    transition: transform .28s; z-index: 30; box-shadow: 0 10px 26px rgba(13,27,62,.3); white-space: nowrap; }
+  .toast.show { transform: translate(-50%, 0); }
+  .toast.bad { background: var(--bad); }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+  .lock { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px;
+    background: rgba(10,30,110,.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .lock-card { width: 100%; max-width: 380px; }
+  .lock-inner { background: #fff; border-radius: 28px; padding: 26px 22px 22px; text-align: center; box-shadow: 0 30px 80px rgba(5,20,90,.35); }
+  .lock-ic { width: 64px; height: 64px; border-radius: 22px; margin: 0 auto 14px; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(155deg, #2563ff, #0a2378); box-shadow: 0 12px 26px rgba(31,91,255,.4); }
+  .lock h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+  .lock p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
+  .lock input[type=password] { width: 100%; font: inherit; font-size: 17px; text-align: center; letter-spacing: 1px; padding: 13px; border-radius: 16px;
+    border: 1.5px solid var(--line); background: var(--soft); color: var(--ink); outline: 0; margin-bottom: 10px; }
+  .lock input[type=password]:focus { border-color: var(--blue); background: #fff; }
+  .lock .btn-blue { width: 100%; padding: 13px; font-size: 16px; }
+  .lock .btn-blue:disabled { opacity: .7; }
+  .lock-err { color: var(--bad); font-size: 13px; font-weight: 600; margin: -2px 0 10px; }
+  .shake { animation: shake .4s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="deco" viewBox="0 0 270 270" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M237.0 135.0L254.0 150.7L250.9 166.1L229.2 174.0L223.3 186.0L230.2 208.1L219.9 219.9L197.1 215.9L186.0 223.3L180.9 245.9L166.1 250.9L148.3 236.1L135.0 237.0L119.3 254.0L103.9 250.9L96.0 229.2L84.0 223.3L61.9 230.2L50.1 219.9L54.1 197.1L46.7 186.0L24.1 180.9L19.1 166.1L33.9 148.3L33.0 135.0L16.0 119.3L19.1 103.9L40.8 96.0L46.7 84.0L39.8 61.9L50.1 50.1L72.9 54.1L84.0 46.7L89.1 24.1L103.9 19.1L121.7 33.9L135.0 33.0L150.7 16.0L166.1 19.1L174.0 40.8L186.0 46.7L208.1 39.8L219.9 50.1L215.9 72.9L223.3 84.0L245.9 89.1L250.9 103.9L236.1 121.7Z"/><circle cx="135" cy="135" r="64"/><circle cx="135" cy="135" r="26"/></svg>
+  <span class="orb o1"></span><span class="orb o2"></span>
+  <div class="hero-in">
+    <nav class="nav">
+      <div class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <div class="brand"><b>قیمت‌یاب قطعات</b><small>لوازم یدکی لودر و بیل مکانیکی</small></div>
+      <span class="date" id="today">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+        <span></span>
+      </span>
+    </nav>
+
+    <div class="badge-live"><i></i><span id="stat">در حال بارگذاری لیست قیمت…</span></div>
+    <h1>قیمت هر قطعه،<br><span>در یک جستجو</span></h1>
+    <p>قیمت دلاری و قیمت پیشنهادی ریالی هر کالا را با نام، کد کالا یا شماره فنی پیدا کنید.</p>
+
+    <div class="stats">
+      <div class="stat"><b id="sItems">—</b><small>کالا در لیست</small></div>
+      <div class="stat"><b id="sTech">—</b><small>با شماره فنی</small></div>
+      <div class="stat"><b>۷۰۰ <span style="opacity:.55;font-weight:500">|</span> ۸۰۰</b><small>ضریب پیشنهادی</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="lock" id="lock" hidden>
+  <form class="lock-card" id="lockForm" autocomplete="on"><div id="lockCard" class="lock-inner">
+    <div class="lock-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="3"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg></div>
+    <h2>ورود به لیست قیمت</h2>
+    <p>رمز عبور را وارد کنید. روی این دستگاه به خاطر سپرده می‌شود و دفعه‌های بعد لازم نیست.</p>
+    <input type="text" name="username" value="price-list" autocomplete="username" hidden>
+    <input type="password" id="pw" placeholder="رمز عبور" autocomplete="current-password" dir="ltr">
+    <div class="lock-err" id="lockErr" hidden>رمز اشتباه است</div>
+    <button class="btn-blue" id="lockBtn" type="submit">ورود</button>
+  </div></form>
+</div>
+<main class="wrap">
+  <div class="search">
+    <div class="search-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c89a6" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <div class="field">
+        <input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="جستجوی کالا">
+        <div class="ph" id="ph" aria-hidden="true"><span id="phText">جستجو کنید…</span></div>
+      </div>
+      <button class="clear-q" id="clearQ" hidden aria-label="پاک کردن">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="rate">
+      <label for="rate">نرخ دلخواه دلار</label>
+      <input id="rate" type="text" inputmode="numeric" aria-label="نرخ دلخواه دلار">
+      <span id="rateOut"></span>
+    </div>
+  </div>
+  <div class="count" id="count"></div>
+  <div id="results"></div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="badge" id="barCount">۰</div>
+  <div class="sum"><small>جمع کل پیش‌فاکتور (ریال)</small><b id="barTotal">۰</b></div>
+  <button class="btn-blue" id="openCart">
+    مشاهده لیست
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="cartSheet" aria-label="پیش‌فاکتور">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2>پیش‌فاکتور</h2>
+    <button class="icon-btn" id="closeCart" aria-label="بستن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="sheet-body" id="cartList"></div>
+  <div class="sheet-foot">
+    <div class="grand"><span>جمع کل (ریال)</span><b id="grand">۰</b></div>
+    <textarea id="shareText" hidden readonly></textarea>
+    <div class="actions">
+      <button class="btn-blue" id="share">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        ارسال / کپی لیست
+      </button>
+      <button class="btn-ghost" id="clearCart">پاک کردن</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+{
+// نرخ‌ها به ریال: ۷۰۰ هزار تومان = ۷٬۰۰۰٬۰۰۰ ریال
+const RATES = [7000000, 8000000];
+const LIMIT = 40;
+const $ = id => document.getElementById(id);
+const fa = n => Math.round(n).toLocaleString('fa-IR');
+const usdFmt = n => n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+// نمایش نرخ به همان شکلی که فروشنده می‌گوید: ۷٬۰۰۰٬۰۰۰ ریال → «۷۰۰»
+const mil = r => (r / 10000).toLocaleString('fa-IR', { maximumFractionDigits: 2, useGrouping: false });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const PLUS = '<i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>';
+
+function norm(s) {
+  return String(s ?? '')
+    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ةۀ]/g, 'ه').replace(/[أإآ]/g, 'ا')
+    .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[\u200c\u200f\u200e\-_/\\.()+]/g, ' ')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
+}
+const compact = s => norm(s).replace(/ /g, '');
+function toNum(v) {
+  const s = String(v).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[٬,\s/]/g, '').replace('٫', '.');
+  const n = parseFloat(s);
+  return isNaN(n) ? null : n;
+}
+// «۷۵۰» یعنی ۷۵۰ هزار تومان = ۷٬۵۰۰٬۰۰۰ ریال؛ عدد کامل ریالی هم پذیرفته می‌شود
+const toRate = v => { const n = toNum(v); if (!n || n <= 0) return null; return n < 100000 ? n * 10000 : n; };
+
+let items = [], index = [];
+let customR = store.get('customR', 7500000);
+let cart = store.get('cart', []).map(c => (c.m < 100000 ? { ...c, m: c.m * 10000 } : c));
+
+/* ---------- Load data ---------- */
+function useData(d) {
+  items = d;
+  index = items.map(([name, code, tech]) => ({
+    all: norm(`${name} | ${code} | ${tech}`), name: norm(name), codeC: compact(code), techC: compact(tech)
+  }));
+  $('stat').textContent = 'لیست قیمت به‌روز و آماده';
+  $('sItems').textContent = fa(items.length);
+  $('sTech').textContent = fa(items.filter(it => String(it[2] || '').trim()).length);
+  $('lock').hidden = true;
+  search();
+  startHints();
+}
+const loadFail = () => {
+  $('stat').textContent = 'خطا';
+  $('results').innerHTML = `<div class="empty"><h2>لیست قیمت بارگذاری نشد</h2><p>اتصال را بررسی کنید و صفحه را دوباره باز کنید.</p></div>`;
+};
+
+// لیست قیمت رمزگذاری شده است (AES-GCM با کلید ساخته‌شده از رمز عبور)
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decrypt(enc, pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(enc.salt), iterations: enc.it, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.ct));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+fetch('data.enc.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(async enc => {
+  const saved = store.get('pw', '');
+  if (saved) { try { useData(await decrypt(enc, saved)); return; } catch { store.set('pw', ''); } }
+  $('stat').textContent = 'برای دیدن قیمت‌ها وارد شوید';
+  $('lock').hidden = false;
+  setTimeout(() => $('pw').focus(), 50);
+  $('lockForm').onsubmit = async e => {
+    e.preventDefault();
+    const pw = $('pw').value.trim();
+    if (!pw) return;
+    $('lockBtn').disabled = true; $('lockBtn').textContent = 'در حال بررسی…'; $('lockErr').hidden = true;
+    try {
+      const d = await decrypt(enc, pw);
+      store.set('pw', pw);
+      useData(d);
+      toast('خوش آمدید');
+    } catch {
+      $('lockErr').hidden = false;
+      $('lockCard').classList.remove('shake'); void $('lockCard').offsetWidth; $('lockCard').classList.add('shake');
+    }
+    $('lockBtn').disabled = false; $('lockBtn').textContent = 'ورود';
+  };
+}).catch(loadFail);
+
+/* ---------- Today (Persian calendar) ---------- */
+try {
+  const d = new Date();
+  const wd = d.toLocaleDateString('fa-IR', { weekday: 'long' });
+  const dt = d.toLocaleDateString('fa-IR-u-ca-persian', { day: 'numeric', month: 'long' });
+  $('today').querySelector('span').innerHTML = `<span class="wd">${wd}، </span>${dt}`;
+} catch { $('today').hidden = true; }
+
+/* ---------- Rotating hint ---------- */
+function startHints() {
+  const span = $('phText');
+  const kinds = [['نام کالا', 0], ['کد کالا', 1], ['شماره فنی', 2]];
+  const next = () => {
+    for (let t = 0; t < 30; t++) {
+      const it = items[Math.floor(Math.random() * items.length)];
+      const [label, col] = kinds[Math.floor(Math.random() * kinds.length)];
+      const v = String(it[col] || '').trim();
+      if (v && v.length <= 28) return `${label} مثل<em>${esc(v)}</em>`;
+    }
+    return 'نام کالا، کد یا شماره فنی…';
+  };
+  span.innerHTML = next();
+  setInterval(() => {
+    if ($('q').value) return;
+    span.classList.add('out');
+    setTimeout(() => {
+      span.innerHTML = next();
+      span.classList.remove('out'); span.classList.add('in');
+      void span.offsetWidth;
+      span.classList.remove('in');
+    }, 350);
+  }, 2800);
+}
+
+/* ---------- Custom rate ---------- */
+$('rate').value = String(customR / 10000);
+const showRate = () => { $('rateOut').innerHTML = `= <b>${fa(customR)}</b> <span class="unit">ریال</span>`; };
+showRate();
+$('rate').addEventListener('input', () => {
+  const r = toRate($('rate').value);
+  if (!r) { $('rateOut').textContent = 'عدد معتبر وارد کنید'; return; }
+  customR = r; store.set('customR', r); showRate();
+  document.querySelectorAll('.pb[data-custom]').forEach(b => {
+    const v = +b.dataset.usd * customR;
+    b.querySelector('.k span').textContent = `× ${mil(customR)}`;
+    setVal(b.querySelector('.v'), v);
+  });
+});
+function setVal(el, v) { const t = fa(v); el.textContent = t; el.classList.toggle('long', t.length > 11); }
+
+
+/* ---------- Category icons ---------- */
+const svgI = (body, fill) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const ring = (n, r, rr, f) => Array.from({ length: n }, (_, k) => { const a = k * 2 * Math.PI / n; return f(12 + r * Math.cos(a), 12 + r * Math.sin(a), 12 + rr * Math.cos(a), 12 + rr * Math.sin(a)); }).join('');
+const GEAR = (() => { // دنده: چرخ‌دنده با ۱۰ دندانه
+  const pts = []; const n = 10;
+  for (let k = 0; k < n * 4; k++) { const a = k * Math.PI * 2 / (n * 4) - Math.PI / 2; const r = (k % 4 === 1 || k % 4 === 2) ? 10 : 7.6; pts.push(`${(12 + r * Math.cos(a)).toFixed(2)} ${(12 + r * Math.sin(a)).toFixed(2)}`); }
+  return `<path d="M${pts.join('L')}Z"/><circle cx="12" cy="12" r="3"/>`;
+})();
+const ICONS = {
+  'دنده': GEAR,
+  'کرانویل': `<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/>${ring(14, 7.5, 10.3, (a, b, c, d) => `<path d="M${a.toFixed(2)} ${b.toFixed(2)}L${c.toFixed(2)} ${d.toFixed(2)}"/>`)}`,
+  'بلبرینگ': `<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.5"/>${ring(7, 6.5, 0, (a, b) => `<circle cx="${a.toFixed(2)}" cy="${b.toFixed(2)}" r="1.4" fill="currentColor" stroke="none"/>`)}`,
+  'رولبرینگ': `<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.5"/>${ring(7, 6.5, 0, (a, b) => `<circle cx="${a.toFixed(2)}" cy="${b.toFixed(2)}" r="1.4" fill="currentColor" stroke="none"/>`)}`,
+  'واشر': `<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>`,
+  'اورینگ': `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="5.5"/>`,
+  'رینگ': `<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6.5"/><path d="M12 3.5v3"/>`,
+  'صفحه': `<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/>${ring(6, 6.2, 0, (a, b) => `<circle cx="${a.toFixed(2)}" cy="${b.toFixed(2)}" r="1.1"/>`)}`,
+  'پمپ': `<circle cx="10" cy="14" r="6.5"/><circle cx="10" cy="14" r="2"/><path d="M10 7.5V4h7"/><path d="M16.5 14H21v-3"/><path d="M17 2.5v3"/>`,
+  'لوازم': `<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5V8M3 13h18"/><path d="M10 12v2.5h4V12"/>`,
+  'کیت': `<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/>`,
+  'شافت': `<rect x="2" y="9" width="20" height="6" rx="1.5"/><path d="M6.5 9v6M17.5 9v6M10 12h4"/>`,
+  'بوش': `<ellipse cx="12" cy="6" rx="7" ry="2.6"/><ellipse cx="12" cy="6" rx="3" ry="1.1"/><path d="M5 6v12c0 1.45 3.13 2.6 7 2.6s7-1.15 7-2.6V6"/>`,
+  'پوسته': `<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="4.2"/><circle cx="7.3" cy="7.3" r=".9" fill="currentColor"/><circle cx="16.7" cy="7.3" r=".9" fill="currentColor"/><circle cx="7.3" cy="16.7" r=".9" fill="currentColor"/><circle cx="16.7" cy="16.7" r=".9" fill="currentColor"/>`,
+  'پیستون': `<rect x="6" y="2.5" width="12" height="9" rx="1.5"/><path d="M6 5.5h12M6 8h12M10 11.5 9 16.5M14 11.5l1 5"/><circle cx="12" cy="18.5" r="3"/>`,
+  'کاسه': `<ellipse cx="12" cy="9" rx="9" ry="2.5"/><path d="M3 9a9 9 0 0 0 18 0"/><path d="M8 18.5h8"/>`,
+  'میل': `<path d="M6 18 18 6"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="5" r="2.2"/>`,
+  'فیلتر': `<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 7v10M12 7v10M15 7v10"/>`,
+  'پین': `<path d="M4 20 16 8"/><path d="M14 4.5 19.5 10M15.5 3l5.5 5.5"/><path d="M3 21l1.5-1.5"/>`,
+  'سیلندر': `<rect x="2.5" y="8.5" width="13" height="7" rx="1.5"/><path d="M15.5 12H22M19 10v4M5.5 8.5v7"/>`,
+  'شیلنگ': `<path d="M3 7h4c6 0 4 10 10 10h4"/><path d="M3 5v4M21 15v4"/>`,
+  'یاتاقان': `<path d="M4 12a8 8 0 0 1 16 0"/><path d="M7 12a5 5 0 0 1 10 0"/><path d="M3 12h4M17 12h4"/>`,
+  'پیچ': `<path d="M12 2.5 17 5.5v5L12 13.5 7 10.5v-5z"/><path d="M12 13.5V21.5M10 16h4M10 19h4"/>`,
+  'مهره': `<path d="M12 3 19.8 7.5v9L12 21 4.2 16.5v-9z"/><circle cx="12" cy="12" r="3.5"/>`,
+  'کاسه نمد': `<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>`,
+  'تسمه': `<rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="7.5" cy="12" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/>`,
+};
+const iconFor = w => { w = String(w).replace(/[يى]/g, 'ی').replace(/ك/g, 'ک'); return svgI(ICONS[w] || ICONS[Object.keys(ICONS).find(k => w.startsWith(k))] ||
+  `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>`); };
+
+/* ---------- Search ---------- */
+function hl(value, words) {
+  let s = esc(value);
+  if (!words.length || norm(value) !== String(value).toLowerCase().replace(/\s+/g, ' ').trim()) return s;
+  for (const w of words.filter(w => w.length > 1).sort((a, b) => b.length - a.length)) {
+    s = s.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `\u0001${m}\u0002`);
+  }
+  return s.replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>');
+}
+
+function quickList() {
+  const freq = {};
+  for (const [name] of items) {
+    const w = String(name).trim().split(/\s+/)[0];
+    if (w && w.length > 1 && !/^\d/.test(w)) freq[w] = (freq[w] || 0) + 1;
+  }
+  return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 14);
+}
+
+function search() {
+  const raw = $('q').value;
+  $('clearQ').hidden = !raw;
+  $('ph').hidden = !!raw;
+  if (!items.length) return;
+  const q = norm(raw);
+  const box = $('results');
+  if (!q) {
+    $('count').textContent = '';
+    box.innerHTML = `<section class="quick"><h2>جستجوی سریع</h2><div class="quick-grid">
+      ${quickList().map(([w, n]) => `<button data-q="${esc(w)}"><span class="qi">${iconFor(w)}</span>${esc(w)}<small>${fa(n)}</small></button>`).join('')}
+    </div></section>`;
+    return;
+  }
+  const words = q.split(' ');
+  const qc = compact(raw);
+  const hits = [];
+  for (let i = 0; i < index.length; i++) {
+    const o = index[i];
+    if (words.every(w => o.all.includes(w)) || (qc.length >= 2 && (o.codeC.includes(qc) || o.techC.includes(qc)))) hits.push(i);
+  }
+  const rank = i => {
+    const o = index[i];
+    if (o.codeC === qc || o.techC === qc) return 0;
+    if (o.codeC.startsWith(qc) || o.techC.startsWith(qc) || o.name.startsWith(q)) return 1;
+    return 2;
+  };
+  hits.sort((a, b) => rank(a) - rank(b) || a - b);
+  if (!hits.length) {
+    $('count').textContent = '';
+    box.innerHTML = `<div class="empty"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f5bff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <h2>کالایی پیدا نشد</h2><p>بخش کوتاه‌تری از نام یا کد را امتحان کنید.</p></div>`;
+    return;
+  }
+  $('count').innerHTML = (hits.length > LIMIT ? `${fa(hits.length)} نتیجه — ${fa(LIMIT)} مورد اول` : `${fa(hits.length)} نتیجه`) +
+    ' · قیمت‌ها به <b>ریال</b>';
+  box.innerHTML = hits.slice(0, LIMIT).map((i, n) => card(i, n, words)).join('');
+}
+
+function priceBtn(i, usd, rate, custom) {
+  const t = fa(usd * rate);
+  return `<button class="pb${custom ? ' custom-pb' : ''}" data-add="${i}" data-usd="${usd}" ${custom ? 'data-custom' : `data-m="${rate}"`}>
+    <span class="k"><span>× ${mil(rate)}</span>${PLUS}</span>
+    <span class="v${t.length > 11 ? ' long' : ''}">${t}</span>
+  </button>`;
+}
+
+function card(i, n, words) {
+  const [name, code, tech, price] = items[i];
+  const usd = price > 0 ? price : null;
+  const ids = [code && `<span>کد <b>${hl(code, words)}</b></span>`, tech && `<span>شماره فنی <b>${hl(tech, words)}</b></span>`].filter(Boolean).join('');
+  const head = `<div class="card-head">
+      <div class="card-title"><h3>${hl(name, words)}</h3>${ids ? `<div class="ids">${ids}</div>` : ''}</div>
+      ${usd ? `<span class="usd">$${usdFmt(usd)}</span>` : ''}
+    </div>`;
+  if (!usd) return `<article class="card">${head}<div class="bad-price">قیمت دلاری این کالا ثبت نشده است.</div></article>`;
+  return `<article class="card" style="animation-delay:${Math.min(n, 8) * 20}ms">${head}
+    <div class="prices">${RATES.map(r => priceBtn(i, usd, r, false)).join('')}${priceBtn(i, usd, customR, true)}</div>
+  </article>`;
+}
+
+$('q').addEventListener('input', search);
+$('clearQ').onclick = () => { $('q').value = ''; search(); $('q').focus(); };
+
+$('results').addEventListener('click', e => {
+  const qb = e.target.closest('[data-q]');
+  if (qb) { $('q').value = qb.dataset.q; search(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const t = e.target.closest('[data-add]');
+  if (!t) return;
+  const m = t.hasAttribute('data-custom') ? customR : +t.dataset.m;
+  const [name, code, tech, usd] = items[+t.dataset.add];
+  const ex = cart.find(c => c.name === name && c.code === code && c.m === m);
+  if (ex) ex.qty++; else cart.push({ name, code, tech, usd, m, qty: 1 });
+  saveCart();
+  t.classList.add('done');
+  setTimeout(() => t.classList.remove('done'), 900);
+  toast(`با نرخ ${mil(m)} اضافه شد`);
+  const bar = $('bar'); bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump');
+});
+
+/* ---------- Cart ---------- */
+const lineTotal = c => c.usd * c.m * c.qty;
+const cartTotal = () => cart.reduce((s, c) => s + lineTotal(c), 0);
+function saveCart() { store.set('cart', cart); renderCart(); $('shareText').hidden = true; }
+
+function renderCart() {
+  const total = cartTotal();
+  $('bar').classList.toggle('show', cart.length > 0);
+  $('barCount').textContent = fa(cart.reduce((s, c) => s + c.qty, 0));
+  $('barTotal').textContent = fa(total);
+  $('grand').textContent = fa(total);
+  if (!cart.length) {
+    $('cartList').innerHTML = `<div class="empty"><h2>پیش‌فاکتور خالی است</h2><p>روی قیمت هر کالا بزنید تا اضافه شود.</p></div>`;
+    return;
+  }
+  $('cartList').innerHTML = cart.map((c, i) => {
+    const opts = [...new Set([...RATES, customR, c.m])].sort((a, b) => a - b);
+    const ids = [c.code && `<span>کد <b>${esc(c.code)}</b></span>`, c.tech && `<span>فنی <b>${esc(c.tech)}</b></span>`].filter(Boolean).join('');
+    return `<div class="item">
+      <div class="item-top">
+        <h4>${esc(c.name)}${ids ? `<div class="ids">${ids}</div>` : ''}</h4>
+        <button class="del" data-del="${i}" aria-label="حذف"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/></svg></button>
+      </div>
+      <div class="item-mid">
+        <span class="u ltr">$${usdFmt(c.usd)}</span>
+        <span class="seg">${opts.map(m => `<button class="${m === c.m ? 'on' : ''}" data-i="${i}" data-m="${m}">×${mil(m)}</button>`).join('')}</span>
+        <span class="step"><button data-i="${i}" data-d="1" aria-label="بیشتر">+</button><span>${fa(c.qty)}</span><button data-i="${i}" data-d="-1" aria-label="کمتر">−</button></span>
+        <span class="line">${fa(lineTotal(c))} <span class="unit">ریال</span></span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('cartList').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.del !== undefined) cart.splice(+b.dataset.del, 1);
+  else if (b.dataset.m) cart[b.dataset.i].m = +b.dataset.m;
+  else if (b.dataset.d) {
+    const c = cart[b.dataset.i];
+    c.qty += +b.dataset.d;
+    if (c.qty < 1) cart.splice(+b.dataset.i, 1);
+  } else return;
+  saveCart();
+});
+
+let clearArm;
+$('clearCart').onclick = () => {
+  const b = $('clearCart');
+  if (!cart.length) return;
+  if (!b.classList.contains('armed')) {
+    b.classList.add('armed'); b.textContent = 'مطمئنید؟';
+    clearTimeout(clearArm); clearArm = setTimeout(() => { b.classList.remove('armed'); b.textContent = 'پاک کردن'; }, 3000);
+    return;
+  }
+  b.classList.remove('armed'); b.textContent = 'پاک کردن';
+  cart = []; saveCart(); closeSheet();
+};
+
+$('share').onclick = async () => {
+  if (!cart.length) return;
+  const lines = cart.map((c, i) => {
+    const ids = [c.code && `کد: ${c.code}`, c.tech && `ش.فنی: ${c.tech}`].filter(Boolean).join(' - ');
+    return `${fa(i + 1)}. ${c.name}${ids ? `\n   ${ids}` : ''}\n   ${fa(c.qty)} عدد × ${fa(c.usd * c.m)} = ${fa(lineTotal(c))} ریال`;
+  });
+  const text = `پیش‌فاکتور\n\n${lines.join('\n')}\n\nجمع کل: ${fa(cartTotal())} ریال`;
+  try {
+    if (navigator.share && self === top) { await navigator.share({ text }); return; }
+  } catch (err) { if (err.name === 'AbortError') return; }
+  const ta = $('shareText');
+  ta.value = text; ta.hidden = false;
+  try { await navigator.clipboard.writeText(text); toast('کپی شد — در واتساپ یا تلگرام بچسبانید'); }
+  catch { ta.focus(); ta.select(); toast('متن را انتخاب و کپی کنید'); }
+};
+
+/* ---------- Sheet & toast ---------- */
+const openSheet = () => { $('scrim').classList.add('show'); $('cartSheet').classList.add('show'); };
+const closeSheet = () => { $('scrim').classList.remove('show'); $('cartSheet').classList.remove('show'); };
+$('openCart').onclick = openSheet;
+$('closeCart').onclick = closeSheet;
+$('scrim').onclick = closeSheet;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+let toastT;
+function toast(msg, bad) {
+  const t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+renderCart();
+store.set('cart', cart);
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+}
+</script>
+</body>
+</html>
