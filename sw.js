@@ -1,4 +1,4 @@
-const CACHE = 'price-pwa-v16';
+const CACHE = 'price-pwa-v17';
 const FILES = ['./', './index.html', './manifest.json', './data.enc.json', './estedad-arabic.woff2', './estedad-latin.woff2', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
