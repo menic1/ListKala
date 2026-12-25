@@ -106,10 +106,10 @@
   .pb .k i { width: 24px; height: 24px; border-radius: 8px; background: var(--yellow); color: var(--ink); display: grid; place-items: center; flex: none; transition: transform .35s var(--ease), background .2s; }
   .pb .v { font-size: 17px; font-weight: 800; white-space: nowrap; letter-spacing: -.2px; }
   .pb .v.long { font-size: 14px; }
-  .pb.custom-pb { grid-column: 1 / -1; order: -1; background: var(--yellow); flex-direction: row; align-items: center; justify-content: space-between; }
-  .pb.custom-pb .k { gap: 10px; color: var(--ink); flex-direction: row-reverse; font-size: 14px; }
-  .pb.custom-pb .k i { background: var(--ink); color: var(--yellow); }
-  .pb.custom-pb .v { font-size: 20px; }
+  .pb.top-pb { grid-column: 1 / -1; order: -1; background: var(--yellow); flex-direction: row; align-items: center; justify-content: space-between; }
+  .pb.top-pb .k { gap: 10px; color: var(--ink); flex-direction: row-reverse; font-size: 14px; }
+  .pb.top-pb .k i { background: var(--ink); color: var(--yellow); }
+  .pb.top-pb .v { font-size: 20px; }
   .pb.done { background: #cfeedd; }
   .pb.done .k i { background: var(--ok); color: #fff; transform: rotate(180deg) scale(1.15); }
   .fly { position: fixed; z-index: 15; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: var(--amber); pointer-events: none; }
@@ -278,6 +278,7 @@
 {
 // نرخ‌ها به ریال: ۷۰۰ هزار تومان = ۷٬۰۰۰٬۰۰۰ ریال
 const RATES = [7000000, 8000000];
+const TOP_RATE = 8000000; // این نرخ درشت و زرد بالای کارت می‌آید
 const LIMIT = 40;
 const $ = id => document.getElementById(id);
 const fa = n => Math.round(n).toLocaleString('fa-IR');
@@ -563,7 +564,7 @@ function search() {
 
 function priceBtn(i, usd, rate, custom) {
   const t = fa(usd * rate);
-  return `<button class="pb${custom ? ' custom-pb' : ''}" data-add="${i}" data-usd="${usd}" ${custom ? 'data-custom' : `data-m="${rate}"`}>
+  return `<button class="pb${!custom && rate === TOP_RATE ? ' top-pb' : ''}" data-add="${i}" data-usd="${usd}" ${custom ? 'data-custom' : `data-m="${rate}"`}>
     <span class="k"><span>× ${mil(rate)}</span>${PLUS}</span>
     <span class="v${t.length > 11 ? ' long' : ''}">${t}</span>
   </button>`;

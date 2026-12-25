@@ -1,4 +1,4 @@
-const CACHE = 'price-pwa-v19';
+const CACHE = 'price-pwa-v20';
 // نسخه‌های متحرک سنگین‌ترند؛ اگر دانلودشان ناموفق بود، نصب به‌روزرسانی متوقف نمی‌شود
 const EXTRA = ['./gear-spin.webp', './bearing-spin.webp'];
 const FILES = ['./', './index.html', './manifest.json', './data.enc.json', './estedad-arabic.woff2', './estedad-latin.woff2', './gear.webp', './bearing.webp', './icon-192.png', './icon-512.png'];
