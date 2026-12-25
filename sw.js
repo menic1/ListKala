@@ -1,8 +1,10 @@
-const CACHE = 'price-pwa-v18';
-const FILES = ['./', './index.html', './manifest.json', './data.enc.json', './estedad-arabic.woff2', './estedad-latin.woff2', './icon-192.png', './icon-512.png'];
+const CACHE = 'price-pwa-v19';
+// نسخه‌های متحرک سنگین‌ترند؛ اگر دانلودشان ناموفق بود، نصب به‌روزرسانی متوقف نمی‌شود
+const EXTRA = ['./gear-spin.webp', './bearing-spin.webp'];
+const FILES = ['./', './index.html', './manifest.json', './data.enc.json', './estedad-arabic.woff2', './estedad-latin.woff2', './gear.webp', './bearing.webp', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => Promise.all(EXTRA.map(f => c.add(f).catch(() => {}))))));
   self.skipWaiting();
 });
 
